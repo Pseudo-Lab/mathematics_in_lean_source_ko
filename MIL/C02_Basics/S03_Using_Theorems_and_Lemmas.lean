@@ -9,20 +9,18 @@ open Real
 /- TEXT:
 .. _using_theorems_and_lemmas:
 
-Using Theorems and Lemmas
--------------------------
+정리와 보조정리 사용하기
+------------------------
 
 .. index:: inequalities
 
-Rewriting is great for proving equations,
-but what about other sorts of theorems?
-For example, how can we prove an inequality,
-like the fact that :math:`a + e^b \le a + e^c` holds whenever :math:`b \le c`?
-We have already seen that theorems can be applied to arguments and hypotheses,
-and that the ``apply`` and ``exact`` tactics can be used to solve goals.
-In this section, we will make good use of these tools.
+다시 쓰기는 등식을 증명할 때 유용하지만, 다른 종류의 정리는 어떻게 증명할까요?
+예를 들어 :math:`b \le c`\ 이면 :math:`a + e^b \le a + e^c`\ 가 성립한다는
+부등식은 어떻게 증명할 수 있을까요?
+앞에서 정리에 인수와 가정을 줄 수 있고, ``apply``\ 와 ``exact`` 전술로
+증명 목표를 풀 수 있다는 것을 보았습니다. 이 절에서는 이 방법들을 활용합니다.
 
-Consider the library theorems ``le_refl`` and ``le_trans``:
+라이브러리의 정리 ``le_refl``\ 과 ``le_trans``\ 를 살펴봅시다.
 TEXT. -/
 -- QUOTE:
 #check (le_refl : ∀ a : ℝ, a ≤ a)
@@ -30,16 +28,15 @@ TEXT. -/
 -- QUOTE.
 
 /- TEXT:
-As we explain in more detail in  :numref:`implication_and_the_universal_quantifier`,
-the implicit parentheses in the statement of ``le_trans``
-associate to the right, so it should be interpreted as ``a ≤ b → (b ≤ c → a ≤ c)``.
-The library designers have set the arguments ``a``, ``b`` and ``c`` to ``le_trans`` implicit,
-so that Lean will *not* let you provide them explicitly (unless you
-really insist, as we will discuss later).
-Rather, it expects to infer them from the context in which they are used.
-For example, when hypotheses ``h : a ≤ b`` and  ``h' : b ≤ c``
-are in the context,
-all the following work:
+:numref:`implication_and_the_universal_quantifier` 절에서 더 자세히 설명하듯,
+``le_trans``\ 의 명제에서 생략된 괄호는 오른쪽부터 묶입니다.
+따라서 ``a ≤ b → (b ≤ c → a ≤ c)``\ 로 읽습니다.
+
+라이브러리 작성자는 ``le_trans``\ 의 인수 ``a``, ``b``, ``c``\ 를 암시적 인수로
+정해 두었습니다. 보통 호출에서는 이 인수들을 생략하고, Lean은 정리를 사용하는 문맥에서
+인수들을 추론합니다. 필요할 때 인수를 직접 지정하는 방법은 뒤에서 살펴봅니다.
+예를 들어 문맥에 가정 ``h : a ≤ b``\ 와 ``h' : b ≤ c``\ 가 있으면,
+다음 명령은 모두 타입 검사에 통과합니다.
 TEXT. -/
 section
 -- QUOTE:
@@ -57,13 +54,11 @@ end
 /- TEXT:
 .. index:: apply, tactics ; apply, exact, tactics ; exact
 
-The ``apply`` tactic takes a proof of a general statement or implication,
-tries to match the conclusion with the current goal,
-and leaves the hypotheses, if any, as new goals.
-If the given proof matches the goal exactly
-(modulo *definitional* equality),
-you can use the ``exact`` tactic instead of ``apply``.
-So, all of these work:
+``apply`` 전술은 일반적인 명제나 함의의 증명을 받아 그 결론을 현재 증명 목표에
+맞추려고 합니다. 증명해야 할 가정이 남으면 새 증명 목표가 됩니다.
+주어진 증명의 타입이 목표로 삼은 명제와 일치하면 ``apply`` 대신 ``exact`` 전술을 쓸 수 있습니다.
+표기가 달라도 Lean이 두 타입을 정의상 같다고 판단하는 경우(정의적 동등성)도 포함합니다.
+따라서 다음 예시는 모두 올바른 증명입니다.
 TEXT. -/
 -- QUOTE:
 example (x y z : ℝ) (h₀ : x ≤ y) (h₁ : y ≤ z) : x ≤ z := by
@@ -86,19 +81,17 @@ example (x : ℝ) : x ≤ x :=
 -- QUOTE.
 
 /- TEXT:
-In the first example, applying ``le_trans``
-creates two goals,
-and we use the dots to indicate where the proof of each begins.
-The dots are optional, but they serve to *focus* the goal:
-within the block introduced by the dot, only one goal is visible,
-and it must be completed before the end of the block.
-Here we end the first block by starting a new one with another dot.
-We could just as well have decreased the indentation.
-In the third example and in the last example,
-we avoid going into tactic mode entirely:
-``le_trans h₀ h₁`` and ``le_refl x`` are the proof terms we need.
+첫 번째 예시에서 ``le_trans``\ 를 적용하면 증명 목표가 두 개 생깁니다.
+각 목표의 증명이 시작되는 곳을 글머리표(점)로 표시했습니다.
+글머리표는 필수는 아니지만, 한 번에 한 목표에만 집중하도록 도와줍니다.
+글머리표로 시작하는 블록 안에서는 증명 목표 하나만 보이며,
+그 블록이 끝나기 전에 해당 목표를 해결해야 합니다.
+여기서는 다음 글머리표로 새 블록을 시작하여 첫 블록을 끝냈습니다.
+들여쓰기를 줄여도 첫 블록을 끝낼 수 있습니다.
+세 번째 예시와 마지막 예시에서는 전술 모드에 들어가지 않습니다.
+``le_trans h₀ h₁``\ 과 ``le_refl x``\ 가 각각 필요한 증명항입니다.
 
-Here are a few more library theorems:
+다음은 라이브러리에서 더 살펴볼 만한 정리들입니다.
 TEXT. -/
 -- QUOTE:
 #check (le_refl : ∀ a, a ≤ a)
@@ -109,9 +102,9 @@ TEXT. -/
 -- QUOTE.
 
 /- TEXT:
-Use them together with ``apply`` and ``exact`` to prove the following:
+이 정리들을 ``apply`` 및 ``exact``\ 와 함께 사용해 다음을 증명해 봅시다.
 TEXT. -/
--- Try this.
+-- 직접 증명해 봅시다.
 -- QUOTE:
 example (h₀ : a ≤ b) (h₁ : b < c) (h₂ : c ≤ d) (h₃ : d < e) : a < e := by
   sorry
@@ -126,7 +119,7 @@ example (h₀ : a ≤ b) (h₁ : b < c) (h₂ : c ≤ d) (h₃ : d < e) : a < e 
 /- TEXT:
 .. index:: linarith, tactics ; linarith
 
-In fact, Lean has a tactic that does this sort of thing automatically:
+Lean에는 이런 증명을 자동으로 해 주는 전술도 있습니다.
 TEXT. -/
 -- QUOTE:
 example (h₀ : a ≤ b) (h₁ : b < c) (h₂ : c ≤ d) (h₃ : d < e) : a < e := by
@@ -134,7 +127,7 @@ example (h₀ : a ≤ b) (h₁ : b < c) (h₂ : c ≤ d) (h₃ : d < e) : a < e 
 -- QUOTE.
 
 /- TEXT:
-The ``linarith`` tactic is designed to handle *linear arithmetic*.
+``linarith`` 전술은 *선형 산술*\ 을 다루도록 설계되었습니다.
 TEXT. -/
 section
 
@@ -146,17 +139,14 @@ example (h : 2 * a ≤ 3 * b) (h' : 1 ≤ a) (h'' : d = 2) : d + a ≤ 5 * b := 
 end
 
 /- TEXT:
-In addition to equations and inequalities in the context,
-``linarith`` will use additional inequalities that you pass as arguments.
-In the next example, ``exp_le_exp.mpr h'`` is a proof of
-``exp b ≤ exp c``, as we will explain in a moment.
-Notice that, in Lean, we write ``f x`` to denote the application
-of a function ``f`` to the argument ``x``,
-exactly the same way we write ``h x`` to denote the result of
-applying a fact or theorem ``h`` to the argument ``x``.
-Parentheses are only needed for compound arguments,
-as in ``f (x + y)``. Without the parentheses, ``f x + y``
-would be parsed as ``(f x) + y``.
+``linarith``\ 는 문맥에 있는 등식과 부등식에 더해, 인수로 넘긴 부등식도 사용합니다.
+다음 예시의 ``exp_le_exp.mpr h'``\ 는 ``exp b ≤ exp c``\ 의 증명입니다.
+그 이유는 잠시 뒤에 설명합니다.
+
+Lean에서는 함수 ``f``\ 를 인수 ``x``\ 에 적용할 때 ``f x`` 라고 씁니다.
+사실이나 정리 ``h``\ 를 인수 ``x``\ 에 적용할 때도 같은 방식으로 ``h x`` 라고 씁니다.
+괄호는 ``f (x + y)`` 처럼 인수가 복합 표현식일 때만 필요합니다.
+괄호 없이 쓴 ``f x + y``\ 는 ``(f x) + y``\ 로 해석됩니다.
 TEXT. -/
 -- QUOTE:
 example (h : 1 ≤ a) (h' : b ≤ c) : 2 + a + exp b ≤ 3 * a + exp c := by
@@ -166,8 +156,7 @@ example (h : 1 ≤ a) (h' : b ≤ c) : 2 + a + exp b ≤ 3 * a + exp c := by
 /- TEXT:
 .. index:: exponential, logarithm
 
-Here are some more theorems in the library that can be used to establish
-inequalities on the real numbers.
+실수의 부등식을 증명할 때 쓸 수 있는 라이브러리 정리를 더 살펴봅시다.
 TEXT. -/
 -- QUOTE:
 #check (exp_le_exp : exp a ≤ exp b ↔ a ≤ b)
@@ -188,13 +177,11 @@ TEXT. -/
 -- QUOTE.
 
 /- TEXT:
-Some of the theorems, ``exp_le_exp``, ``exp_lt_exp``
-use a *bi-implication*, which represents the
-phrase "if and only if."
-(You can type it in VS Code with ``\lr`` or ``\iff``).
-We will discuss this connective in greater detail in the next chapter.
-Such a theorem can be used with ``rw`` to rewrite a goal to
-an equivalent one:
+``exp_le_exp`` 나 ``exp_lt_exp`` 같은 정리에는 “필요충분조건”을 나타내는
+*동치* 기호가 들어 있습니다.
+(VS Code에서는 ``\lr`` 또는 ``\iff``\ 로 입력할 수 있습니다.)
+이 논리 연결사는 다음 장에서 더 자세히 설명합니다.
+이런 정리를 ``rw``\ 와 함께 쓰면 현재 증명 목표를 동치인 목표로 바꿀 수 있습니다.
 TEXT. -/
 -- QUOTE:
 example (h : a ≤ b) : exp a ≤ exp b := by
@@ -203,15 +190,12 @@ example (h : a ≤ b) : exp a ≤ exp b := by
 -- QUOTE.
 
 /- TEXT:
-In this section, however, we will use the fact that if ``h : A ↔ B``
-is such an equivalence,
-then ``h.mp`` establishes the forward direction, ``A → B``,
-and ``h.mpr`` establishes the reverse direction, ``B → A``.
-Here, ``mp`` stands for "modus ponens" and
-``mpr`` stands for "modus ponens reverse."
-You can also use ``h.1`` and ``h.2`` for ``h.mp`` and ``h.mpr``,
-respectively, if you prefer.
-Thus the following proof works:
+이 절에서는 동치를 다른 방식으로 사용합니다.
+``h : A ↔ B``\ 가 동치의 증명이라면 ``h.mp``\ 는 정방향 ``A → B``\ 의 증명이고,
+``h.mpr``\ 는 역방향 ``B → A``\ 의 증명입니다.
+``mp``\ 는 “modus ponens”, ``mpr``\ 는 “modus ponens reverse”의 약자입니다.
+원한다면 ``h.mp``\ 와 ``h.mpr`` 대신 각각 ``h.1``\ 과 ``h.2``\ 를 써도 됩니다.
+따라서 다음과 같이 증명할 수 있습니다.
 TEXT. -/
 -- QUOTE:
 example (h₀ : a ≤ b) (h₁ : c < d) : a + exp c + e < b + exp d + e := by
@@ -222,16 +206,13 @@ example (h₀ : a ≤ b) (h₁ : c < d) : a + exp c + e < b + exp d + e := by
 -- QUOTE.
 
 /- TEXT:
-The first line, ``apply add_lt_add_of_lt_of_le``,
-creates two goals,
-and once again we use a dot to separate the
-proof of the first from the proof of the second.
+첫 줄의 ``apply add_lt_add_of_lt_of_le``\ 는 증명 목표를 두 개 만듭니다.
+여기서도 글머리표로 첫 번째 목표의 증명과 두 번째 목표의 증명을 구분합니다.
 
 .. index:: norm_num, tactics ; norm_num
 
-Try the following examples on your own.
-The example in the middle shows you that the ``norm_num``
-tactic can be used to solve concrete numeric goals.
+다음 예시들을 직접 풀어 봅시다.
+가운데 예시는 ``norm_num`` 전술로 구체적인 수에 관한 목표를 해결할 수 있음을 보여 줍니다.
 TEXT. -/
 -- QUOTE:
 example (h₀ : d ≤ e) : c + exp (a + d) ≤ c + exp (a + e) := by sorry
@@ -250,7 +231,7 @@ example (h₀ : d ≤ e) : c + exp (a + d) ≤ c + exp (a + e) := by
   rw [exp_le_exp]
   apply add_le_add_right h₀
 
--- an alternative using `linarith`.
+-- `linarith`를 사용하는 다른 방법입니다.
 example (h₀ : d ≤ e) : c + exp (a + d) ≤ c + exp (a + e) := by
   have : exp (a + d) ≤ exp (a + e) := by
     rw [exp_le_exp]
@@ -263,39 +244,27 @@ example (h : a ≤ b) : log (1 + exp a) ≤ log (1 + exp b) := by
   apply add_le_add_right (exp_le_exp.mpr h)
 
 /- TEXT:
-From these examples, it should be clear that being able to
-find the library theorems you need constitutes an important
-part of formalization.
-There are a number of strategies you can use:
+지금까지 본 예시에서 알 수 있듯, 필요한 라이브러리 정리를 찾는 일은
+형식화의 중요한 부분입니다. 다음 방법들을 활용할 수 있습니다.
 
-* You can browse Mathlib in its
-  `GitHub repository <https://github.com/leanprover-community/mathlib4>`_.
+* Mathlib의 `GitHub 저장소 <https://github.com/leanprover-community/mathlib4>`_\ 를 둘러봅니다.
 
-* You can use the API documentation on the Mathlib
-  `web pages <https://leanprover-community.github.io/mathlib4_docs/>`_.
+* Mathlib `웹사이트 <https://leanprover-community.github.io/mathlib4_docs/>`_\ 의 API 문서를 이용합니다.
 
-* You can use `Loogle <https://loogle.lean-lang.org>`_
-  to search Lean and Mathlib definitions and theorems by patterns.
+* `Loogle <https://loogle.lean-lang.org>`_\ 에서 패턴으로 Lean과 Mathlib의 정의 및 정리를 검색합니다.
 
-* You can rely on Mathlib naming conventions and Ctrl-space completion in
-  the editor to guess a theorem name.
-  In Lean, a theorem named ``A_of_B_of_C`` establishes
-  something of the form ``A`` from hypotheses of the form ``B`` and ``C``,
-  where ``A``, ``B``, and ``C``
-  approximate the way we might read the goals out loud.
-  So a theorem establishing something like ``x + y ≤ ...`` will probably
-  start with ``add_le``.
-  Typing ``add_le`` and hitting Ctrl-space will give you some helpful choices.
-  Note that hitting Ctrl-space twice displays more information about the available
-  completions.
+* Mathlib의 이름 규칙과 편집기의 Ctrl-space 자동 완성을 활용하여 정리 이름을 추측합니다.
+  Lean에서 이름이 ``A_of_B_of_C``\ 인 정리는 ``B``\ 와 ``C`` 꼴의 가정으로부터
+  ``A`` 꼴의 결론을 이끌어 냅니다. 이때 ``A``, ``B``, ``C``\ 는 각 내용을
+  소리 내어 읽었을 때의 표현을 대략 반영합니다.
+  그래서 ``x + y ≤ ...`` 같은 부등식을 증명하는 정리 이름은 대개 ``add_le``\ 로 시작합니다.
+  ``add_le``\ 를 입력하고 Ctrl-space를 누르면 후보를 볼 수 있습니다.
+  Ctrl-space를 두 번 누르면 자동 완성 후보에 관한 정보가 더 많이 표시됩니다.
 
-* If you right-click on an existing theorem name in VS Code,
-  the editor will show a menu with the option to
-  jump to the file where the theorem is defined,
-  and you can find similar theorems nearby.
+* VS Code에서 코드에 나오는 정리 이름을 마우스 오른쪽 버튼으로 클릭하면
+  그 정리가 정의된 파일로 이동하는 메뉴가 나타납니다. 그 정리의 정의 근처에서 비슷한 정리를 찾을 수 있습니다.
 
-* You can use the ``apply?`` tactic,
-  which tries to find the relevant theorem in the library.
+* 라이브러리에서 현재 목표에 쓸 수 있는 정리를 찾으려면 ``apply?`` 전술을 사용합니다.
 TEXT. -/
 -- QUOTE:
 example : 0 ≤ a ^ 2 := by
@@ -304,11 +273,8 @@ example : 0 ≤ a ^ 2 := by
 -- QUOTE.
 
 /- TEXT:
-To try out ``apply?`` in this example,
-delete the ``exact`` command and uncomment the previous line.
-Using these tricks,
-see if you can find what you need to do the
-next example:
+이 예시에서 ``apply?``\ 를 시험하려면 ``exact`` 명령이 있는 줄 전체를 지운 뒤, 바로 앞줄의 주석을 해제하세요.
+이 방법들로 다음 예시에 필요한 정리도 찾아 봅시다.
 TEXT. -/
 -- QUOTE:
 example (h : a ≤ b) : c - exp b ≤ c - exp a := by
@@ -320,15 +286,14 @@ example (h : a ≤ b) : c - exp b ≤ c - exp a := by
   apply sub_le_sub_left
   exact exp_le_exp.mpr h
 
--- alternatively:
+-- 다른 방법:
 example (h : a ≤ b) : c - exp b ≤ c - exp a := by
   linarith [exp_le_exp.mpr h]
 
 /- TEXT:
-Using the same tricks, confirm that ``linarith`` instead of ``apply?``
-can also finish the job.
+같은 방법들을 써서 ``apply?`` 대신 ``linarith``\ 로도 증명을 마칠 수 있는지 확인해 봅시다.
 
-Here is another example of an inequality:
+부등식 예시를 하나 더 살펴봅시다.
 TEXT. -/
 -- QUOTE:
 example : 2*a*b ≤ a^2 + b^2 := by
@@ -344,24 +309,22 @@ example : 2*a*b ≤ a^2 + b^2 := by
 -- QUOTE.
 
 /- TEXT:
-Mathlib tends to put spaces around binary operations like ``*`` and ``^``,
-but in this example, the more compressed format increases readability.
-There are a number of things worth noticing.
-First, an expression ``s ≥ t`` is definitionally equivalent to ``t ≤ s``.
-In principle, this means one should be able to use them interchangeably.
-But some of Lean's automation does not recognize the equivalence,
-so Mathlib tends to favor ``≤`` over ``≥``.
-Second, we have used the ``ring`` tactic extensively.
-It is a real timesaver!
-Finally, notice that in the second line of the
-second ``calc`` proof,
-instead of writing ``by exact add_le_add (le_refl _) h``,
-we can simply write the proof term ``add_le_add (le_refl _) h``.
+Mathlib에서는 ``*`` 나 ``^`` 같은 이항 연산자 앞뒤에 보통 공백을 두지만,
+이 예시에서는 공백을 줄이는 쪽이 더 읽기 쉽습니다. 몇 가지 살펴볼 점이 있습니다.
 
-In fact, the only cleverness in the proof above is figuring
-out the hypothesis ``h``.
-Once we have it, the second calculation involves only
-linear arithmetic, and ``linarith`` can handle it:
+첫째, 표현식 ``s ≥ t``\ 와 ``t ≤ s`` 사이에는 정의적 동등성이 있습니다.
+원칙적으로는 두 표현을 서로 바꿔 쓸 수 있습니다.
+다만 Lean의 일부 자동화는 이 둘이 같다는 것을 알아보지 못하므로,
+Mathlib에서는 대체로 ``≥`` 보다 ``≤``\ 를 선호합니다.
+
+둘째, 여기서는 ``ring`` 전술을 여러 번 썼습니다. 증명에 드는 수고를 크게 줄여 줍니다.
+
+마지막으로 두 번째 ``calc`` 증명의 둘째 줄에서는
+``by exact add_le_add (le_refl _) h`` 대신
+증명항 ``add_le_add (le_refl _) h``\ 를 바로 쓸 수 있다는 점을 눈여겨보세요.
+
+사실 위 증명에서 아이디어가 필요한 부분은 가정 ``h``\ 를 찾아내는 일뿐입니다.
+이 가정을 얻고 나면 두 번째 계산에는 선형 산술만 남으므로 ``linarith``\ 로 처리할 수 있습니다.
 TEXT. -/
 -- QUOTE:
 example : 2*a*b ≤ a^2 + b^2 := by
@@ -373,10 +336,10 @@ example : 2*a*b ≤ a^2 + b^2 := by
 -- QUOTE.
 
 /- TEXT:
-How nice! We challenge you to use these ideas to prove the
-following theorem. You can use the theorem ``abs_le'.mpr``.
-You will also need the ``constructor`` tactic to split a conjunction
-into two goals; see :numref:`conjunction_and_biimplication`.
+한결 간결해졌습니다. 이번에는 이 아이디어로 다음 정리를 증명해 봅시다.
+정리 ``abs_le'.mpr``\ 를 쓸 수 있습니다.
+또한 논리곱을 두 증명 목표로 나누려면 ``constructor`` 전술이 필요합니다.
+:numref:`conjunction_and_biimplication` 절을 참고하세요.
 TEXT. -/
 -- QUOTE:
 example : |a*b| ≤ (a^2 + b^2)/2 := by
@@ -410,6 +373,6 @@ example : |a*b| ≤ (a^2 + b^2)/2 := by
   apply fact2
 
 /- TEXT:
-If you managed to solve this, congratulations!
-You are well on your way to becoming a master formalizer.
+이 문제를 풀어냈다면 축하합니다!
+수학을 형식화하는 실력이 한 단계 더 늘었습니다.
 TEXT. -/
