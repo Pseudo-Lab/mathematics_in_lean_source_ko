@@ -1,101 +1,93 @@
 module
 /- TEXT:
-Getting Started
----------------
+.. _getting-started:
 
-The goal of this book is to teach you to formalize mathematics using the
-Lean 4 interactive proof assistant.
-It assumes that you know some mathematics, but it does not require much.
-Although we will cover examples ranging from number theory
-to measure theory and analysis,
-we will focus on elementary aspects of those fields,
-in the hopes that if they are not familiar to you,
-you can pick them up as you go.
-We also don't presuppose any background with formal methods.
-Formalization can be seen as a kind of computer programming:
-we will write mathematical definitions, theorems, and proofs in
-a regimented language, like a programming language,
-that Lean can understand.
-In return, Lean provides feedback and information,
-interprets expressions and guarantees that they are well-formed,
-and ultimately certifies the correctness of our proofs.
+시작하기
+--------
 
-You can learn more about Lean from the
-`Lean project page <https://lean-lang.org>`_
-and the
-`Lean community web pages <https://leanprover-community.github.io/>`_.
-This tutorial is based on Lean's large and ever-growing library, *Mathlib*.
-We also strongly recommend joining the
-`Lean Zulip online chat group <https://leanprover.zulipchat.com/>`_
-if you haven't already.
-You'll find a lively and welcoming community of Lean enthusiasts there,
-happy to answer questions and offer moral support.
+이 책의 목표는 대화형 증명 보조기인 Lean 4로 수학을 형식화하는 방법을 익히는 것입니다.
+기초적인 수학 지식은 있다고 가정하지만, 많은 지식을 요구하지는 않습니다.
+정수론부터 측도론과 해석학까지 여러 분야의 예제를 다루되,
+익숙하지 않은 분야도 책을 따라가며 배울 수 있도록 각 분야의 기초에 초점을 맞춥니다.
+형식 기법을 미리 배웠을 필요도 없습니다.
+형식화는 컴퓨터 프로그램을 짜는 일과 비슷합니다.
+프로그래밍 언어처럼 규칙이 분명하고 Lean이 이해할 수 있는 언어로
+수학적 정의, 정리, 증명을 작성합니다.
+그러면 Lean은 피드백과 정보를 제공하고, 작성한 표현식을 해석해
+올바른 형식인지 확인하며, 최종적으로 증명이 올바른지 검증합니다.
 
-Although you can read a pdf or html version of this book online,
-it is designed to be read interactively,
-running Lean from inside the VS Code editor.
-To get started:
+Lean에 대해 더 알아보려면
+`Lean 프로젝트 페이지 <https://lean-lang.org>`_\ 와
+`Lean 커뮤니티 웹 페이지 <https://leanprover-community.github.io/>`_\ 를 참고하세요.
+이 교재는 Lean의 방대하고 꾸준히 성장하는 라이브러리인 *Mathlib*\ 을 바탕으로 합니다.
+아직 참여하지 않았다면
+`Lean Zulip 채팅 그룹 <https://leanprover.zulipchat.com/>`_\ 에도 꼭 참여해 보세요.
+Lean을 즐겨 쓰는 사람들이 활발하게 소통합니다.
+질문하면 반갑게 답해 주고, 막힐 때면 응원도 해 줍니다.
 
-1. Install Lean 4 and VS Code following
-   these `installation instructions <https://lean-lang.org/install/>`_.
+이 책은 온라인에서 PDF나 HTML로 읽을 수 있습니다.
+다만 VS Code에서 Lean을 실행하고 직접 실습하면서 읽도록 구성했습니다.
+다음 순서로 시작하세요.
 
-2. Fetch the repository by clicking on the forall symbol in the upper right corner of VS Code,
-   and choose `Open Project`, `Download Project`, and `Mathematics in Lean`.
+1. `설치 안내 <https://lean-lang.org/install/>`_\ 에 따라 Lean 4와 VS Code를 설치합니다.
 
-3. Each section in this book has an associated Lean file with examples and exercises.
-   You can find them in the folder ``MIL``, organized by chapter.
-   We strongly recommend making a copy of that folder and experimenting and doing the
-   exercises in that copy.
-   This leaves the originals intact, and it also makes it easier to update the repository as it changes (see below).
-   You can call the copy ``my_files`` or whatever you want and use it to create
-   your own Lean files as well.
+2. VS Code 오른쪽 위의 전칭 기호(∀)를 클릭합니다.
+   그다음 `Open Project`, `Download Project`, `Mathematics in Lean`\ 을
+   차례로 선택해 저장소를 내려받습니다.
 
-At that point, you can open the textbook in a side panel in VS Code as follows:
+3. 이 책의 각 절에는 예제와 연습문제가 들어 있는 Lean 파일이 하나씩 있습니다.
+   장별로 정리된 파일은 ``MIL`` 폴더에서 찾을 수 있습니다.
+   이 폴더를 복사해 그 복사본에서 예제를 시험해 보고 연습문제를 풀기를 권합니다.
+   그러면 원본은 그대로 둘 수 있고, 아래에서 설명하듯이
+   저장소에 변경 사항이 생겼을 때 업데이트하기도 쉽습니다.
+   복사본의 이름은 ``my_files`` 등 원하는 이름으로 정해도 됩니다.
+   복사본에 새 Lean 파일을 만들어도 좋습니다.
 
-1. Type ``ctrl-shift-P`` (``command-shift-P`` in macOS).
+이제 다음 순서로 VS Code의 옆 패널에서 교재를 열 수 있습니다.
 
-2. Type ``Lean 4: Docs: Show Documentation Resources`` in the bar that appears, and then
-   press return. (You can press return to select it as soon as it is highlighted
-   in the menu.)
+1. ``ctrl-shift-P`` (macOS에서는 ``command-shift-P``)\ 를 누릅니다.
 
-3. In the window that opens, click on ``Mathematics in Lean``.
+2. 나타나는 입력창에 ``Lean 4: Docs: Show Documentation Resources``\ 를 입력하고
+   Enter 키를 누릅니다. 메뉴에서 해당 항목이 강조 표시되는 순간 Enter 키로 선택해도 됩니다.
 
-Alternatively, you can run Lean and VS Code in the cloud,
-using `Codespaces <https://github.com/codespaces>`_.
-You can find instructions as to how to do that on the Mathematics in Lean
-`project page <https://github.com/leanprover-community/mathematics_in_lean>`_
-on Github. We still recommend working in a copy of the `MIL` folder,
-as described above.
+3. 새로 열린 창에서 ``Mathematics in Lean``\ 을 클릭합니다.
 
-This textbook and the associated repository are still a work in progress.
-You can update the repository by typing ``git pull``
-followed by ``lake exe cache get`` inside the ``mathematics_in_lean`` folder.
-(This assumes that you have not changed the contents of the ``MIL`` folder,
-which is why we suggested making a copy.)
+.. admonition:: 번역자 주
+   :class: note
 
-We intend for you to work on the exercises in the ``MIL`` folder while reading the
-textbook, which contains explanations, instructions, and hints.
-The text will often include examples, like this one:
+   위 절차에서는 공식 영문 실습 프로젝트를 내려받고 영문 교재를 엽니다.
+   한국어로 번역된 절은 `팀 교재 사이트 <https://pseudo-lab.github.io/mathematics_in_lean_source_ko/>`_\ 에서 읽을 수 있습니다.
+
+`Codespaces <https://github.com/codespaces>`_\ 를 이용해
+클라우드에서 Lean과 VS Code를 실행할 수도 있습니다.
+실행 방법은 GitHub의 Mathematics in Lean
+`프로젝트 페이지 <https://github.com/leanprover-community/mathematics_in_lean>`_\ 에 나와 있습니다.
+이때도 앞에서 설명한 대로 `MIL` 폴더의 복사본에서 작업하기를 권합니다.
+
+이 교재와 저장소는 계속 개발 중입니다.
+``mathematics_in_lean`` 폴더에서 ``git pull``\ 을 실행한 다음
+``lake exe cache get``\ 을 실행하면 저장소를 업데이트할 수 있습니다.
+(이 방법은 ``MIL`` 폴더의 내용을 수정하지 않았다는 전제에서 쓸 수 있습니다.
+앞에서 복사본을 만들라고 권한 이유입니다.)
+
+설명과 안내, 힌트가 담긴 교재를 읽으면서 ``MIL`` 폴더의 연습문제를 풀어 보세요.
+본문에는 다음과 같은 예제가 자주 나옵니다.
 TEXT. -/
 -- QUOTE:
 #eval "Hello, World!"
 -- QUOTE.
 
 /- TEXT:
-You should be able to find the corresponding example in the associated
-Lean file.
-If you click on the line, VS Code will show you Lean's feedback in
-the ``Lean InfoView`` window, and if you hover
-your cursor over the ``#eval`` command VS Code will show you Lean's response
-to this command in a pop-up window.
-You are encouraged to edit the file and try examples of your own.
+해당 절의 Lean 파일에서 같은 예제를 찾을 수 있습니다.
+예제 줄을 클릭하면 VS Code의 ``Lean InfoView`` 창에 Lean의 피드백이 표시됩니다.
+``#eval`` 명령 위에 마우스 포인터를 올리면
+Lean이 이 명령에 내놓은 결과가 팝업에 표시됩니다.
+파일을 직접 고쳐 보거나 새로운 예제를 만들어 보세요.
 
-This book moreover provides lots of challenging exercises for you to try.
-Don't rush past these!
-Lean is about *doing* mathematics interactively, not just reading about it.
-Working through the exercises is central to the experience.
-You don't have to do all of them; when you feel comfortable that you have mastered
-the relevant skills, feel free to move on.
-You can always compare your solutions to the ones in the ``solutions``
-folder associated with each section.
+이 책에는 도전해 볼 만한 연습문제도 많이 있습니다. 서둘러 건너뛰지 마세요!
+Lean에서는 수학을 읽기만 하는 데 그치지 않고 직접 수학을 *합니다*.
+연습문제를 풀어 보는 일이 이 경험의 핵심입니다.
+모든 문제를 풀 필요는 없습니다.
+필요한 기술을 충분히 익혔다고 느껴지면 다음으로 넘어가도 좋습니다.
+각 절에 대응하는 ``solutions`` 폴더의 풀이와 언제든지 자신의 풀이를 비교할 수 있습니다.
 TEXT. -/
