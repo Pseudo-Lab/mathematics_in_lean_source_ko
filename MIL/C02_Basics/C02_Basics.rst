@@ -1,9 +1,9 @@
 .. _basics:
 
-Basics
-======
+기초
+====
 
-This chapter is designed to introduce you to the nuts and
-bolts of mathematical reasoning in Lean: calculating,
-applying lemmas and theorems,
-and reasoning about generic structures.
+이 장에서는 Lean에서 수학적으로 추론하는 데 필요한
+기본기를 익힌다. 계산하는 방법과
+보조정리 및 정리를 적용하는 방법,
+일반적인 구조에 대해 추론하는 방법을 다룬다.
