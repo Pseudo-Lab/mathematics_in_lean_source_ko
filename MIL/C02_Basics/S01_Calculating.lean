@@ -2,38 +2,37 @@ module
 public import MIL.Common
 public import Mathlib.Basic.Real.Basic
 /- TEXT:
-Calculating
------------
+계산
+----
 
-We generally learn to carry out mathematical calculations
-without thinking of them as proofs.
-But when we justify each step in a calculation,
-as Lean requires us to do,
-the net result is a proof that the left-hand side of the calculation
-is equal to the right-hand side.
+우리는 보통 수학적 계산을 하면서
+이를 증명이라고 생각하지는 않는다.
+하지만 Lean이 요구하는 대로
+계산의 각 단계를 정당화하면
+계산의 좌변과 우변이 같음을 증명하게 된다.
 
 .. index:: rewrite, rw, tactics ; rw and rewrite
 
-In Lean, stating a theorem is tantamount to stating a goal,
-namely, the goal of proving the theorem.
-Lean provides the rewriting tactic ``rw``,
-to replace the left-hand side of an identity by the right-hand side
-in the goal. If ``a``, ``b``, and ``c`` are real numbers,
-``mul_assoc a b c``  is the identity ``a * b * c = a * (b * c)``
-and ``mul_comm a b`` is the identity ``a * b = b * a``.
-Lean provides automation that generally eliminates the need
-to refer the facts like these explicitly,
-but they are useful for the purposes of illustration.
-In Lean, multiplication associates to the left,
-so the left-hand side of ``mul_assoc`` could also be written ``(a * b) * c``.
-However, it is generally good style to be mindful of Lean's
-notational conventions and leave out parentheses when Lean does as well.
+Lean에서 정리를 진술하는 것은 곧
+그 정리를 증명한다는 목표(goal)를 제시하는 것과 같다.
+Lean은 목표 안에서 항등식의 좌변을 우변으로 바꾸는
+재작성(rewriting) 전술 ``rw``\ 를 제공한다.
+``a``, ``b``, ``c``\ 가 실수일 때
+``mul_assoc a b c``\ 는 항등식 ``a * b * c = a * (b * c)``\ 이고,
+``mul_comm a b``\ 는 항등식 ``a * b = b * a``\ 이다.
+Lean의 자동화 기능을 이용하면
+대개 이러한 사실을 일일이 명시할 필요가 없다.
+다만 원리를 설명할 때는 직접 명시하는 편이 유용하다.
+Lean에서 곱셈은 왼쪽으로 결합하므로
+``mul_assoc``\ 의 좌변은 ``(a * b) * c``\ 로 쓸 수도 있다.
+그러나 Lean의 표기 관례에 맞춰
+Lean이 생략하는 괄호는 우리도 생략하는 편이 좋다.
 
-Let's try out ``rw``.
+``rw``\ 를 직접 써 보자.
 
 .. index:: real numbers
 TEXT. -/
--- An example.
+-- 예제.
 -- QUOTE:
 example (a b c : ℝ) : a * b * c = b * (a * c) := by
   rw [mul_comm a b]
@@ -41,34 +40,35 @@ example (a b c : ℝ) : a * b * c = b * (a * c) := by
 -- QUOTE.
 
 /- TEXT:
-The ``module`` and ``public import`` lines at the beginning of the associated examples file
-import the theory of the real numbers from Mathlib, as well as useful automation.
-More precisely, the ``module`` line tells Lean to import from Mathlib only those definitions and
-theorems that are marked as public, and the keyword ``public`` tells Lean to keep them public in any
-file that imports this one. You can ignore these details for now; the most important thing to know
-is that the "import" commands tell Lean what parts of Mathlib you want to use.
-For the sake of brevity, we generally suppress information like this in the textbook.
+예제 파일 맨 앞의 ``module``\ 과 ``public import`` 줄은
+Mathlib에서 실수 이론과 유용한 자동화 기능을 가져온다.
+더 정확히 말하면 ``module`` 줄은 Lean이 Mathlib에서 public으로 표시된
+정의와 정리만 가져오도록 한다. ``public`` 키워드는 이 파일을 import하는
+다른 파일에서도 가져온 정의와 정리의 public 속성을 유지하도록 한다.
+지금은 이런 세부 사항을 신경 쓰지 않아도 된다. 여기서는 "import" 명령으로
+Mathlib의 어느 부분을 사용할지 지정한다는 것만 알아 두면 된다.
+이 교재에서는 설명을 간결하게 하기 위해 이러한 정보를 대개 생략한다.
 
-You are welcome to make changes to see what happens.
-You can type the ``ℝ`` character as ``\R`` or ``\real``
-in VS Code.
-The symbol doesn't appear until you hit space or the tab key.
-If you hover over a symbol when reading a Lean file,
-VS Code will show you the syntax that can be used to enter it.
-If you are curious to see all available abbreviations, you can hit Ctrl-Shift-P
-and then type abbreviations to get access to the ``Lean 4: Show Unicode Input Abbreviations`` command.
-If your keyboard does not have an easily accessible backslash,
-you can change the leading character by changing the
-``lean4.input.leader`` setting.
+예제를 자유롭게 수정해 결과를 확인해 보자.
+VS Code에서는 ``ℝ`` 문자를 ``\R``\ 이나 ``\real``\ 로
+입력할 수 있다.
+기호는 스페이스나 탭 키를 눌러야 나타난다.
+Lean 파일에서 기호 위에 마우스를 올리면
+VS Code에 해당 기호의 입력 방법이 표시된다.
+사용할 수 있는 약어를 모두 보고 싶다면 Ctrl-Shift-P를 누른 뒤
+abbreviations를 입력해 ``Lean 4: Show Unicode Input Abbreviations`` 명령을 실행하면 된다.
+키보드에서 백슬래시를 누르기 불편하다면
+``lean4.input.leader`` 설정에서
+시작 문자를 변경할 수 있다.
 
 .. index:: proof state, local context, goal
 
-When a cursor is in the middle of a tactic proof,
-Lean reports on the current *proof state* in the
-*Lean Infoview* window.
-As you move your cursor past each step of the proof,
-you can see the state change.
-A typical proof state in Lean might look as follows:
+커서가 전술 증명 중간에 있으면
+Lean은 *Lean Infoview* 창에
+현재 *증명 상태(proof state)*\ 를 보여 준다.
+커서를 증명의 각 단계 뒤로 옮기면
+증명 상태가 바뀌는 것을 확인할 수 있다.
+Lean의 증명 상태는 보통 다음과 같은 형태로 나타난다.
 
 .. code-block::
 
@@ -79,33 +79,33 @@ A typical proof state in Lean might look as follows:
     h₃ : y > x
     ⊢ y ≥ 4
 
-The lines before the one that begins with ``⊢`` denote the *context*:
-they are the objects and assumptions currently at play.
-In this example, these include two objects, ``x`` and ``y``,
-each a natural number.
-They also include three assumptions,
-labelled ``h₁``, ``h₂``, and ``h₃``.
-In Lean, everything in a context is labelled with an identifier.
-You can type these subscripted labels as ``h\1``, ``h\2``, and ``h\3``,
-but any legal identifiers would do:
-you can use ``h1``, ``h2``, ``h3`` instead,
-or ``foo``, ``bar``, and ``baz``.
-The last line represents the *goal*,
-that is, the fact to be proved.
-Sometimes people use *target* for the fact to be proved,
-and *goal* for the combination of the context and the target.
-In practice, the intended meaning is usually clear.
+``⊢``\ 로 시작하는 줄 위의 줄들이 *문맥(context)*\ 이다.
+현재 다루는 대상과 가정이 여기에 들어 있다.
+이 예에는 대상 ``x``\ 와 ``y``\ 가 있으며
+둘 다 자연수이다.
+또 ``h₁``, ``h₂``, ``h₃``\ 라는 이름이 붙은
+가정 세 개가 있다.
+Lean에서는 문맥의 각 항목에 식별자를 붙여 구분한다.
+이런 아래 첨자 이름은 ``h\1``, ``h\2``, ``h\3``\ 로 입력할 수 있지만,
+규칙에 맞는 식별자라면 무엇이든 쓸 수 있다.
+대신 ``h1``, ``h2``, ``h3``\ 를 써도 되고,
+``foo``, ``bar``, ``baz``\ 를 써도 된다.
+마지막 줄은 *목표(goal)*,
+즉 증명해야 할 사실을 나타낸다.
+증명해야 할 사실을 *타깃(target)*\ 이라 하고,
+문맥과 타깃을 합친 것을 *목표*\ 라고 부르는 사람도 있다.
+실제 사용에서는 대개 어느 의미로 쓰였는지 분명하다.
 
-Try proving these identities,
-in each case replacing ``sorry`` by a tactic proof.
-With the ``rw`` tactic, you can use a left arrow (``\l``)
-to reverse an identity.
-For example, ``rw [← mul_assoc a b c]``
-replaces ``a * (b * c)`` by ``a * b * c`` in the current goal. Note that
-the left-pointing arrow refers to going from right to left in the identity provided
-by ``mul_assoc``, it has nothing to do with the left or right side of the goal.
+다음 항등식을 증명해 보자.
+각 예제에서 ``sorry``\ 를 전술 증명으로 바꾸면 된다.
+``rw`` 전술에서는 왼쪽 화살표(``\l``)를 써서
+항등식을 뒤집을 수 있다.
+예를 들어 ``rw [← mul_assoc a b c]``\ 는
+현재 목표에서 ``a * (b * c)``\ 를 ``a * b * c``\ 로 바꾼다.
+여기서 왼쪽 화살표는 ``mul_assoc``\ 이 나타내는 항등식을 우변에서 좌변 방향으로 적용한다는 뜻이다.
+목표의 좌변이나 우변을 가리키는 것은 아니다.
 TEXT. -/
--- Try these.
+-- 직접 해 보자.
 -- QUOTE:
 example (a b c : ℝ) : c * b * a = b * (a * c) := by
   sorry
@@ -126,12 +126,12 @@ example (a b c : ℝ) : a * (b * c) = b * (a * c) := by
   rw [mul_assoc b a c]
 
 /- TEXT:
-You can also use identities like ``mul_assoc`` and ``mul_comm`` without arguments.
-In this case, the rewrite tactic tries to match the left-hand side with
-an expression in the goal,
-using the first pattern it finds.
+``mul_assoc``\ 이나 ``mul_comm`` 같은 항등식은 인자 없이 쓸 수도 있다.
+이 경우 재작성 전술은 목표 안에서
+항등식의 좌변과 일치하는 식을 찾아
+처음 발견한 패턴을 사용한다.
 TEXT. -/
--- An example.
+-- 예제.
 -- QUOTE:
 example (a b c : ℝ) : a * b * c = b * c * a := by
   rw [mul_assoc]
@@ -139,15 +139,15 @@ example (a b c : ℝ) : a * b * c = b * c * a := by
 -- QUOTE.
 
 /- TEXT:
-You can also provide *partial* information.
-For example, ``mul_comm a`` matches any pattern of the form
-``a * ?`` and rewrites it to ``? * a``.
-Try doing the first of these examples without
-providing any arguments at all,
-and the second with only one argument.
+*일부* 정보만 줄 수도 있다.
+예를 들어 ``mul_comm a``\ 는 ``a * ?`` 꼴의 모든 패턴에 일치하며
+일치한 식을 ``? * a``\ 로 바꾼다.
+다음 두 예제를 풀어 보자.
+첫 번째는 인자 없이,
+두 번째는 인자를 하나만 주어 풀어 보자.
 TEXT. -/
-/- Try doing the first of these without providing any arguments at all,
-   and the second with only one argument. -/
+/- 첫 번째는 인자를 전혀 주지 않고,
+   두 번째는 인자를 하나만 주고 풀어 보자. -/
 -- QUOTE:
 example (a b c : ℝ) : a * (b * c) = b * (c * a) := by
   sorry
@@ -167,9 +167,9 @@ example (a b c : ℝ) : a * (b * c) = b * (a * c) := by
   rw [mul_assoc]
 
 /- TEXT:
-You can also use ``rw`` with facts from the local context.
+지역 문맥(local context)에 있는 사실을 이용해 ``rw``\ 를 쓸 수도 있다.
 TEXT. -/
--- Using facts from the local context.
+-- 지역 문맥에 있는 사실 사용하기.
 -- QUOTE:
 example (a b c d e f : ℝ) (h : a * b = c * d) (h' : e = f) : a * (b * e) = c * (d * f) := by
   rw [h']
@@ -179,7 +179,7 @@ example (a b c d e f : ℝ) (h : a * b = c * d) (h' : e = f) : a * (b * e) = c *
 -- QUOTE.
 
 /- TEXT:
-Try these, using the theorem ``sub_self`` for the second one:
+다음 문제들을 풀어 보자. 두 번째 문제에서는 정리 ``sub_self``\ 를 쓰면 된다.
 TEXT. -/
 -- QUOTE:
 example (a b c d e f : ℝ) (h : b * c = e * f) : a * b * c * d = a * e * f * d := by
@@ -202,8 +202,8 @@ example (a b c d : ℝ) (hyp : c = b * a - d) (hyp' : d = a * b) : c = 0 := by
   rw [sub_self]
 
 /- TEXT:
-Multiple rewrite commands can be carried out with a single command,
-by listing the relevant identities separated by commas inside the square brackets.
+대괄호 안에 필요한 항등식을 쉼표로 구분해 나열하면
+명령 하나로 여러 번 재작성할 수 있다.
 TEXT. -/
 -- QUOTE:
 example (a b c d e f : ℝ) (h : a * b = c * d) (h' : e = f) : a * (b * e) = c * (d * f) := by
@@ -211,11 +211,11 @@ example (a b c d e f : ℝ) (h : a * b = c * d) (h' : e = f) : a * (b * e) = c *
 -- QUOTE.
 
 /- TEXT:
-You still see the incremental progress by placing the cursor after
-a comma in any list of rewrites.
+재작성 목록에서도 쉼표 뒤에 커서를 두면
+단계별 진행 상황을 확인할 수 있다.
 
-Another trick is that we can declare variables once and for all outside
-an example or theorem. Lean then includes them automatically.
+변수를 예제나 정리 바깥에서
+미리 한 번에 선언해 두는 방법도 있다. 그러면 Lean이 해당 변수를 자동으로 포함한다.
 TEXT. -/
 section
 
@@ -229,12 +229,12 @@ example (h : a * b = c * d) (h' : e = f) : a * (b * e) = c * (d * f) := by
 end
 
 /- TEXT:
-Inspection of the tactic state at the beginning of the above proof
-reveals that Lean indeed included all variables.
-We can delimit the scope of the declaration by putting it
-in a ``section ... end`` block.
-Finally, recall from the introduction that Lean provides us with a
-command to determine the type of an expression:
+위 증명의 시작 부분에서 전술 상태를 살펴보면
+Lean이 모든 변수를 포함했음을 확인할 수 있다.
+선언을 ``section ... end`` 블록 안에 넣으면
+선언의 범위를 제한할 수 있다.
+마지막으로 서론에서 소개한, 식의 타입을 확인하는
+명령을 다시 살펴보자.
 TEXT. -/
 -- QUOTE:
 section
@@ -253,22 +253,21 @@ end
 -- QUOTE.
 
 /- TEXT:
-The ``#check`` command works for both objects and facts.
-In response to the command ``#check a``, Lean reports that ``a`` has type ``ℝ``.
-In response to the command ``#check mul_comm a b``,
-Lean reports that ``mul_comm a b`` is a proof of the fact ``a * b = b * a``.
-The command ``#check (a : ℝ)`` states our expectation that the
-type of ``a`` is ``ℝ``,
-and Lean will raise an error if that is not the case.
-We will explain the output of the last three ``#check`` commands later,
-but in the meanwhile, you can take a look at them,
-and experiment with some ``#check`` commands of your own.
+``#check`` 명령은 대상과 사실 모두에 쓸 수 있다.
+``#check a`` 명령을 실행하면 Lean은 ``a``\ 의 타입이 ``ℝ``\ 라고 알려 준다.
+``#check mul_comm a b`` 명령을 실행하면
+``mul_comm a b``\ 가 ``a * b = b * a``\ 라는 사실의 증명이라고 알려 준다.
+``#check (a : ℝ)`` 명령에서는 ``a``\ 의 타입이 ``ℝ``\ 이어야 한다고 명시한다.
+이 조건을 만족하지 않으면 Lean이 오류를 낸다.
+마지막 세 ``#check`` 명령의 출력은 뒤에서 설명한다.
+우선 출력 내용을 살펴보고
+직접 ``#check`` 명령을 실행해 보아도 좋다.
 
-Let's try some more examples. The theorem ``two_mul a`` says
-that ``2 * a = a + a``. The theorems ``add_mul`` and ``mul_add``
-express the distributivity of multiplication over addition,
-and the theorem ``add_assoc`` expresses the associativity of addition.
-Use the ``#check`` command to see the precise statements.
+예제를 몇 개 더 풀어 보자. 정리 ``two_mul a``\ 는
+``2 * a = a + a``\ 임을 나타낸다. 정리 ``add_mul``\ 과 ``mul_add``\ 는
+덧셈에 대한 곱셈의 분배법칙을,
+정리 ``add_assoc``\ 은 덧셈의 결합법칙을 나타낸다.
+정확한 진술은 ``#check`` 명령으로 확인해 보자.
 
 .. index:: calc, tactics ; calc
 TEXT. -/
@@ -283,11 +282,11 @@ example : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b := by
 -- QUOTE.
 
 /- TEXT:
-Whereas it is possible to figure out what is going on in this proof
-by stepping through it in the editor,
-it is hard to read on its own.
-Lean provides a more structured way of writing proofs like this
-using the ``calc`` keyword.
+편집기에서 한 단계씩 따라가면
+증명의 진행 과정을 이해할 수 있지만
+증명 자체만 읽어서는 이해하기 어렵다.
+Lean에서는 ``calc`` 키워드를 사용해
+이러한 증명을 더 체계적으로 작성할 수 있다.
 TEXT. -/
 -- QUOTE:
 example : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b :=
@@ -301,21 +300,21 @@ example : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b :=
 -- QUOTE.
 
 /- TEXT:
-Notice that the proof does *not* begin with ``by``:
-an expression that begins with ``calc`` is a *proof term*.
-A ``calc`` expression can also be used inside a tactic proof,
-but Lean interprets it as the instruction to use the resulting
-proof term to solve the goal.
-The ``calc`` syntax is finicky: the underscores and justification
-have to be in the format indicated above.
-Lean uses indentation to determine things like where a block
-of tactics or a ``calc`` block begins and ends;
-try changing the indentation in the proof above to see what happens.
+증명이 ``by``\ 로 시작하지 *않는다*\ 는 점에 주목하자.
+``calc``\ 로 시작하는 식은 *증명 항(proof term)*\ 이다.
+``calc`` 식은 전술 증명 안에서도 쓸 수 있다.
+이 경우 Lean은 계산으로 얻은 증명 항을 이용해
+목표를 해결하라는 지시로 해석한다.
+``calc`` 문법은 까다롭다. 밑줄과 각 단계를 정당화하는 부분은
+위 예제의 형식에 맞추어 작성해야 한다.
+Lean은 들여쓰기를 기준으로
+전술 블록이나 ``calc`` 블록의 시작과 끝을 판단한다.
+위 증명의 들여쓰기를 바꿔 보면서 어떻게 되는지 확인해 보자.
 
-One way to write a ``calc`` proof is to outline it first
-using the ``sorry`` tactic for justification,
-make sure Lean accepts the expression modulo these,
-and then justify the individual steps using tactics.
+``calc`` 증명은 먼저 각 단계를 정당화할 자리에
+``sorry`` 전술을 넣어 전체 틀을 잡는 방식으로 쓸 수 있다.
+정당화를 ``sorry``\ 로 둔 상태에서 Lean이 나머지 식을 받아들이는지 확인한 뒤,
+전술로 각 단계를 정당화한다.
 TEXT. -/
 -- QUOTE:
 example : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b :=
@@ -331,10 +330,10 @@ example : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b :=
 end
 
 /- TEXT:
-Try proving the following identity using both a pure ``rw`` proof
-and a more structured ``calc`` proof:
+다음 항등식을 ``rw`` 전술만 쓰는 증명과
+더 체계적인 ``calc`` 증명, 두 가지 방법으로 증명해 보자.
 BOTH: -/
--- Try these. For the second, use the theorems listed underneath.
+-- 직접 해 보자. 두 번째 문제에서는 아래에 나열한 정리들을 사용한다.
 section
 variable (a b c d : ℝ)
 
@@ -344,8 +343,8 @@ example : (a + b) * (c + d) = a * c + a * d + b * c + b * d := by
 -- EXAMPLES.
 
 /- TEXT:
-The following exercise is a little more challenging.
-You can use the theorems listed underneath (you won’t need all of them).
+다음 연습문제는 조금 더 어렵다.
+아래 정리를 사용할 수 있으며 모두 사용할 필요는 없다.
 TEXT. -/
 -- QUOTE:
 example (a b : ℝ) : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by
@@ -381,9 +380,9 @@ end
 /- TEXT:
 .. index:: rw, tactics ; rw and rewrite
 
-We can also perform rewriting in an assumption in the context.
-For example, ``rw [mul_comm a b] at hyp`` replaces ``a * b`` by ``b * a``
-in the assumption ``hyp``.
+문맥에 있는 가정도 재작성할 수 있다.
+예를 들어 ``rw [mul_comm a b] at hyp``\ 는
+가정 ``hyp``\ 에 있는 ``a * b``\ 를 ``b * a``\ 로 바꾼다.
 TEXT. -/
 -- EXAMPLES:
 
@@ -402,15 +401,15 @@ example (hyp : c = d * a + b) (hyp' : b = a * d) : c = 2 * a * d := by
 /- TEXT:
 .. index:: exact, tactics ; exact
 
-In the last step, the ``exact`` tactic can use ``hyp`` to solve the goal
-because at that point ``hyp`` matches the goal exactly.
+마지막 단계에서는 ``exact`` 전술로 ``hyp``\ 를 사용해 목표를 해결할 수 있다.
+이 단계에서 ``hyp``\ 가 목표와 정확히 일치하기 때문이다.
 
 .. index:: ring (tactic), tactics ; ring
 
-We close this section by noting that Mathlib provides a
-useful bit of automation with a ``ring`` tactic,
-which is designed to prove identities in any commutative ring as long as they follow
-purely from the ring axioms, without using any local assumption.
+이 절의 마지막으로, Mathlib이 제공하는
+유용한 자동화 전술인 ``ring``\ 을 살펴보자.
+``ring``\ 은 어떤 가환환에서든 지역 가정 없이
+환 공리만으로 도출되는 항등식을 증명하도록 설계된 전술이다.
 TEXT. -/
 -- QUOTE:
 example : c * b * a = b * (a * c) := by
@@ -430,19 +429,20 @@ example (hyp : c = d * a + b) (hyp' : b = a * d) : c = 2 * a * d := by
 end
 
 /- TEXT:
-The ``ring`` tactic is imported indirectly when we
-public import ``Mathlib.Basic.Real.Basic``,
-but we will see in the next section that it can be used
-for calculations on structures other than the real numbers.
-It can be imported explicitly with the command
-``import Mathlib.Tactic``.
-We will see there are similar tactics for other common kind of algebraic
-structures.
+``Mathlib.Basic.Real.Basic``\ 을 public import하면
+``ring`` 전술도 간접적으로 함께 가져오게 된다.
+다음 절에서 보겠지만 ``ring``\ 은
+실수가 아닌 다른 구조에서의 계산에도 쓸 수 있다.
+``import Mathlib.Tactic`` 명령으로
+명시적으로 가져올 수도 있다.
+다른 일반적인 대수 구조에서 쓸 수 있는
+비슷한 전술도 뒤에서 살펴본다.
 
-There is a variation of ``rw`` called ``nth_rw`` that allows you to replace only particular instances of an expression in the goal.
-Possible matches are enumerated starting with 1,
-so in the following example, ``nth_rw 2 [h]`` replaces the second
-occurrence of ``a + b`` with ``c``.
+``rw``\ 의 변형인 ``nth_rw``\ 를 쓰면 목표에서 재작성할 식이 여러 번 나타날 때
+특정 위치의 식만 골라 바꿀 수 있다.
+일치하는 위치에는 1부터 번호를 붙인다.
+따라서 다음 예에서 ``nth_rw 2 [h]``\ 는 ``a + b``\ 가 두 번째로 나타나는 위치의 식을
+``c``\ 로 바꾼다.
 EXAMPLES: -/
 -- QUOTE:
 example (a b c : ℕ) (h : a + b = c) : (a + b) * (a + b) = a * c + b * c := by
