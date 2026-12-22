@@ -8,18 +8,18 @@ namespace C03S06
 /- TEXT:
 .. _sequences_and_convergence:
 
-Sequences and Convergence
--------------------------
+수열과 수렴
+------------
 
-We now have enough skills at our disposal to do some real mathematics.
-In Lean, we can represent a sequence :math:`s_0, s_1, s_2, \ldots` of
-real numbers as a function ``s : ℕ → ℝ``.
-Such a sequence is said to *converge* to a number :math:`a` if for every
-:math:`\varepsilon > 0` there is a point beyond which the sequence
-remains within :math:`\varepsilon` of :math:`a`,
-that is, there is a number :math:`N` such that for every
-:math:`n \ge N`, :math:`| s_n - a | < \varepsilon`.
-In Lean, we can render this as follows:
+이제 실제 수학을 다룰 만큼 충분한 기술을 익혔습니다.
+Lean에서는 실수열 :math:`s_0, s_1, s_2, \ldots`\ 를
+함수 ``s : ℕ → ℝ``\ 로 나타낼 수 있습니다.
+모든 실수 :math:`\varepsilon > 0`\ 에 대해 어떤 지점 이후로는
+수열의 값이 항상 :math:`a`\ 와 :math:`\varepsilon`\ 보다 가까이 있으면,
+이 수열이 :math:`a`\ 로 *수렴(converge)*\ 한다고 합니다.
+좀 더 엄밀하게 말하면, 어떤 자연수 :math:`N`\ 이 존재하여
+:math:`n \ge N`\ 인 모든 :math:`n`\ 에 대하여 :math:`| s_n - a | < \varepsilon`\ 이 성립한다는 뜻입니다.
+Lean에서는 이를 다음과 같이 쓸 수 있습니다.
 BOTH: -/
 -- QUOTE:
 def ConvergesTo (s : ℕ → ℝ) (a : ℝ) :=
@@ -27,26 +27,19 @@ def ConvergesTo (s : ℕ → ℝ) (a : ℝ) :=
 -- QUOTE.
 
 /- TEXT:
-The notation ``∀ ε > 0, ...`` is a convenient abbreviation
-for ``∀ ε, ε > 0 → ...``, and, similarly,
-``∀ n ≥ N, ...`` abbreviates ``∀ n, n ≥ N →  ...``.
-And remember that ``ε > 0``, in turn, is defined as ``0 < ε``,
-and ``n ≥ N`` is defined as ``N ≤ n``.
+여기서 ``∀ ε > 0, ...``\ 와 ``∀ n ≥ N, ...``\ 는
+각각 ``∀ ε, ε > 0 → ...``\ 와 ``∀ n, n ≥ N →  ...``\ 를 줄여 쓴 표기입니다.
+또한 ``ε > 0``\ 과 ``n ≥ N``\ 은 각각 ``0 < ε``\ 과 ``N ≤ n``\ 으로 정의되어 있다는 점도 기억해 두세요.
 
 .. index:: extensionality, ext, tactics ; ext
 
-In this section, we'll establish some properties of convergence.
-But first, we will discuss three tactics for working with equality
-that will prove useful.
-The first, the ``ext`` tactic,
-gives us a way of proving that two functions are equal.
-Let :math:`f(x) = x + 1` and :math:`g(x) = 1 + x`
-be functions from reals to reals.
-Then, of course, :math:`f = g`, because they return the same
-value for every :math:`x`.
-The ``ext`` tactic enables us to prove an equation between functions
-by proving that their values are the same
-at all the values of their arguments.
+이 절에서는 수렴의 몇 가지 성질을 증명합니다.
+먼저 등식을 다룰 때 유용한 전술(tactic) 세 가지를 살펴보겠습니다.
+처음 소개할 ``ext`` 전술은 두 함수가 같음을 증명할 때 사용할 수 있습니다.
+실변수 함수 :math:`f(x) = x + 1`\ 과 :math:`g(x) = 1 + x`\ 를 생각해 봅시다.
+두 함수는 모든 입력값 :math:`x`\ 에 대해 같은 출력값을 가지므로 :math:`f = g`\ 임을 쉽게 알 수 있습니다.
+``ext``\ 를 사용하면 이처럼 모든 입력값에 대해 출력값이 서로 같음을 확인하여
+두 함수가 같은 함수임을 보일 수 있습니다.
 TEXT. -/
 -- QUOTE:
 example : (fun x y : ℝ ↦ (x + y) ^ 2) = fun x y : ℝ ↦ x ^ 2 + 2 * x * y + y ^ 2 := by
@@ -57,13 +50,11 @@ example : (fun x y : ℝ ↦ (x + y) ^ 2) = fun x y : ℝ ↦ x ^ 2 + 2 * x * y 
 /- TEXT:
 .. index:: congr, tactics ; congr
 
-We'll see later that ``ext`` is actually more general, and also one can
-specify the name of the variables that appear.
-For instance you can try to replace ``ext`` with ``ext u v`` in the
-above proof.
-The second tactic, the ``congr`` tactic,
-allows us to prove an equation between two expressions
-by reconciling the parts that are different:
+나중에 보겠지만 ``ext``\ 는 사실 더 일반적인 상황에서도 쓸 수 있고,
+새로 도입되는 변수의 이름을 직접 지정할 수도 있습니다.
+예를 들어 위 증명에서 ``ext``\ 를 ``ext u v``\ 로 바꿔 보세요.
+두 번째인 ``congr`` 전술은 두 식에서 서로 다른 부분을 맞춰서
+두 식 사이의 등식을 증명할 수 있게 해 줍니다.
 TEXT. -/
 -- QUOTE:
 example (a b : ℝ) : |a| = |a - b + b| := by
@@ -72,24 +63,22 @@ example (a b : ℝ) : |a| = |a - b + b| := by
 -- QUOTE.
 
 /- TEXT:
-Here the ``congr`` tactic peels off the ``abs`` on each side,
-leaving us to prove ``a = a - b + b``.
+여기서 ``congr`` 전술은 양변의 ``abs``\ 를 벗겨 내고,
+``a = a - b + b``\ 를 증명하는 일만 남깁니다.
 
 .. index:: convert, tactics ; convert
 
-Finally, the ``convert`` tactic is used to apply a theorem
-to a goal when the conclusion of the theorem doesn't quite match.
-For example, suppose we want to prove ``a < a * a`` from ``1 < a``.
-A theorem in the library, ``mul_lt_mul_iff_left₀``,
-will let us prove ``1 * a < a * a``.
-One possibility is to work backwards and rewrite the goal
-so that it has that form.
-Instead, the ``convert`` tactic lets us apply the theorem
-as it is,
-and leaves us with the task of proving the equations that
-are needed to make the goal match.
-The `convert!` variant more aggressively unfold definitions when
-trying to solve the resulting goals.
+마지막으로 ``convert`` 전술은 정리의 결론이 증명 목표와 정확히 일치하지 않을 때
+그 정리를 목표에 적용하는 데 씁니다.
+예를 들어 ``1 < a``\ 로부터 ``a < a * a``\ 를 증명하고 싶다고 합시다.
+라이브러리의 정리 ``mul_lt_mul_iff_left₀``\ 를 쓰면 ``1 * a < a * a``\ 를 증명할 수 있습니다.
+따라서 목표를 이와 같이 바꿔 쓴 후 증명하는 방법을 생각해 볼 수 있습니다.
+``convert`` 전술은 이처럼 목표를 다시 쓰는 대신 정리를 있는 그대로 적용할 수 있게 해 줍니다.
+그러면 목표와 정리의 결론에서 서로 다른 부분이 같다는 등식만 증명하면 됩니다.
+이 예제에서는 ``a = 1 * a``\ 가 그 등식입니다.
+변형인 `convert!`\ 는 이렇게 남은 목표를 자동으로 닫으려 할 때
+정의된 이름을 그 정의 내용으로 더 많이 펼쳐서(unfold) 비교합니다.
+그래서 정의를 풀어 보면 자명한 목표는 `convert!`\ 가 알아서 처리해 줍니다.
 TEXT. -/
 -- QUOTE:
 example {a : ℝ} (h : 1 < a) : a < a * a := by
@@ -99,13 +88,11 @@ example {a : ℝ} (h : 1 < a) : a < a * a := by
 -- QUOTE.
 
 /- TEXT:
-This example illustrates another useful trick: when we apply an
-expression with an underscore
-and Lean can't fill it in for us automatically,
-it simply leaves it for us as another goal.
+이 예제에서는 유용한 요령을 하나 더 볼 수 있습니다.
+밑줄이 들어간 식을 적용했는데 Lean이 그 자리를 자동으로 채우지 못하면,
+그 부분은 새로운 증명 목표로 남습니다.
 
-The following shows that any constant sequence :math:`a, a, a, \ldots`
-converges.
+다음은 모든 상수열 :math:`a, a, a, \ldots`\ 가 수렴함을 보입니다.
 BOTH: -/
 -- QUOTE:
 theorem convergesTo_const (a : ℝ) : ConvergesTo (fun _x : ℕ ↦ a) a := by
@@ -119,35 +106,27 @@ theorem convergesTo_const (a : ℝ) : ConvergesTo (fun _x : ℕ ↦ a) a := by
 /- TEXT:
 .. TODO: reference to the simplifier
 
-Lean has a tactic, ``simp``, which can often save you the
-trouble of carrying out steps like ``rw [sub_self, abs_zero]``
-by hand.
-We will tell you more about it soon.
+Lean에는 ``simp``\ 라는 전술이 있어서, ``rw [sub_self, abs_zero]``\ 같은 단계를
+직접 수행하는 수고를 덜어 줄 때가 많습니다.
+이 전술은 곧 자세히 설명하겠습니다.
 
-For a more interesting theorem, let's show that if ``s``
-converges to ``a`` and ``t`` converges to ``b``, then
-``fun n ↦ s n + t n`` converges to ``a + b``.
-It is helpful to have a clear pen-and-paper
-proof in mind before you start writing a formal one.
-Given ``ε`` greater than ``0``,
-the idea is to use the hypotheses to obtain an ``Ns``
-such that beyond that point, ``s`` is within ``ε / 2``
-of ``a``,
-and an ``Nt`` such that beyond that point, ``t`` is within
-``ε / 2`` of ``b``.
-Then, whenever ``n`` is greater than or equal to the
-maximum of ``Ns`` and ``Nt``,
-the sequence ``fun n ↦ s n + t n`` should be within ``ε``
-of ``a + b``.
-The following example begins to implement this strategy.
-See if you can finish it off.
+조금 더 흥미로운 정리로, ``s``\ 가 ``a``\ 로 수렴하고 ``t``\ 가 ``b``\ 로 수렴하면
+``fun n ↦ s n + t n``\ 이 ``a + b``\ 로 수렴함을 보여 봅시다.
+형식적인 증명을 쓰기 전에 종이와 펜으로 하는 증명을 먼저 분명히 떠올려 두면 도움이 됩니다.
+``0``\ 보다 큰 ``ε``\ 이 주어졌을 때, 가정을 이용해
+그 이후로는 ``s``\ 가 ``a``\ 와 ``ε / 2``\ 보다 가까운 ``Ns``\ 와,
+그 이후로는 ``t``\ 가 ``b``\ 와 ``ε / 2``\ 보다 가까운 ``Nt``\ 를 얻는 것이 핵심입니다.
+그러면 ``n``\ 이 ``Ns``\ 와 ``Nt`` 중 큰 값 이상일 때마다
+수열 ``fun n ↦ s n + t n``\ 은 ``a + b``\ 와 ``ε``\ 보다 가까워야 합니다.
+다음 예제는 이 전략을 구현하기 시작합니다.
+나머지를 완성해 보세요.
 TEXT. -/
 -- QUOTE:
 theorem convergesTo_add {s t : ℕ → ℝ} {a b : ℝ}
       (cs : ConvergesTo s a) (ct : ConvergesTo t b) :
     ConvergesTo (fun n ↦ s n + t n) (a + b) := by
   intro ε εpos
-  dsimp -- this line is not needed but cleans up the goal a bit.
+  dsimp -- 이 줄은 없어도 되지만, 증명 목표를 조금 깔끔하게 정리해 줍니다.
   have ε2pos : 0 < ε / 2 := by linarith
   rcases cs (ε / 2) ε2pos with ⟨Ns, hs⟩
   rcases ct (ε / 2) ε2pos with ⟨Nt, ht⟩
@@ -177,26 +156,21 @@ theorem convergesTo_addαα {s t : ℕ → ℝ} {a b : ℝ}
     _ = ε := by norm_num
 
 /- TEXT:
-As hints, you can use ``le_of_max_le_left`` and ``le_of_max_le_right``,
-and ``norm_num`` can prove ``ε / 2 + ε / 2 = ε``.
-Also, it is helpful to use the ``congr`` tactic to
-show that ``|s n + t n - (a + b)|`` is equal to
-``|(s n - a) + (t n - b)|,``
-since then you can use the triangle inequality.
-Notice that we marked all the variables ``s``, ``t``, ``a``, and ``b``
-implicit because they can be inferred from the hypotheses.
+힌트를 드리자면 ``le_of_max_le_left``\ 와 ``le_of_max_le_right``\ 를 쓸 수 있고,
+``norm_num``\ 으로 ``ε / 2 + ε / 2 = ε``\ 를 증명할 수 있습니다.
+또한 ``congr`` 전술로 ``|s n + t n - (a + b)|``\ 가
+``|(s n - a) + (t n - b)|,``\ 와 같음을 보이면
+삼각부등식을 쓸 수 있으므로 도움이 됩니다.
+변수 ``s``, ``t``, ``a``, ``b``\ 는 모두 가정으로부터 추론할 수 있으므로
+암시적 인수로 표시했다는 점도 눈여겨보세요.
 
-Proving the same theorem with multiplication in place
-of addition is tricky.
-We will get there by proving some auxiliary statements first.
-See if you can also finish off the next proof,
-which shows that if ``s`` converges to ``a``,
-then ``fun n ↦ c * s n`` converges to ``c * a``.
-It is helpful to split into cases depending on whether ``c``
-is equal to zero or not.
-We have taken care of the zero case,
-and we have left you to prove the result with
-the extra assumption that ``c`` is nonzero.
+덧셈 대신 곱셈으로 서술된 정리를 증명하는 것은 좀 더 까다롭습니다.
+따라서 먼저 유용한 보조 명제들을 증명하겠습니다.
+다음 증명도 완성해 보세요.
+``s``\ 가 ``a``\ 로 수렴하면 ``fun n ↦ c * s n``\ 이 ``c * a``\ 로 수렴함을 보이는 증명입니다.
+이 경우는 ``c``\ 가 0인지 아닌지로 나누어 생각하면 도움이 됩니다.
+아래에서 ``c``\ 가 0인 경우는 이미 처리해 두었으니,
+``c``\ 가 0이 아니라는 가정을 추가로 두고 결과를 증명해 보세요.
 TEXT. -/
 -- QUOTE:
 theorem convergesTo_mul_const {s : ℕ → ℝ} {a : ℝ} (c : ℝ) (cs : ConvergesTo s a) :
@@ -233,10 +207,9 @@ theorem convergesTo_mul_constαα {s : ℕ → ℝ} {a : ℝ} (c : ℝ) (cs : Co
     _ = ε := mul_div_cancel₀ _ (ne_of_lt acpos).symm
 
 /- TEXT:
-The next theorem is also independently interesting:
-it shows that a convergent sequence is eventually bounded
-in absolute value.
-We have started you off; see if you can finish it.
+다음 정리는 그 자체로도 흥미롭습니다.
+수렴하는 수열은 어떤 지점 이후로 절댓값이 유계라는 정리입니다.
+앞부분은 써 두었으니 나머지를 완성해 보세요.
 TEXT. -/
 -- QUOTE:
 theorem exists_abs_le_of_convergesTo {s : ℕ → ℝ} {a : ℝ} (cs : ConvergesTo s a) :
@@ -260,19 +233,17 @@ theorem exists_abs_le_of_convergesToαα {s : ℕ → ℝ} {a : ℝ} (cs : Conve
     _ < |a| + 1 := by linarith [h n ngt]
 
 /- TEXT:
-In fact, the theorem could be strengthened to assert
-that there is a bound ``b`` that holds for all values of ``n``.
-But this version is strong enough for our purposes,
-and we will see at the end of this section that it
-holds more generally.
+사실 이 정리는 모든 ``n``\ 에 대해 성립하는 상계 ``b``\ 가 존재한다는
+더 강한 형태로 바꿀 수 있습니다.
+하지만 지금 목적에는 이 형태로 충분하고,
+이 절의 마지막에서 이 정리가 더 일반적인 상황에서도 성립함을 보게 됩니다.
 
-The next lemma is auxiliary: we prove that if
-``s`` converges to ``a`` and ``t`` converges to ``0``,
-then ``fun n ↦ s n * t n`` converges to ``0``.
-To do so, we use the previous theorem to find a ``B``
-that bounds ``s`` beyond some point ``N₀``.
-See if you can understand the strategy we have outlined
-and finish the proof.
+다음 보조정리는 곱셈 정리를 위한 보조 결과입니다.
+``s``\ 가 ``a``\ 로 수렴하고 ``t``\ 가 ``0``\ 으로 수렴하면
+``fun n ↦ s n * t n``\ 이 ``0``\ 으로 수렴함을 증명합니다.
+이를 위해 앞의 정리를 이용해, 어떤 지점 ``N₀`` 이후로 ``|s n| < B``\ 를 만족하는 ``B``,
+즉 ``N₀`` 이후 ``s``\ 의 절댓값의 상계 ``B``\ 를 찾습니다.
+아래에 적어 둔 전략을 이해하고 증명을 완성해 보세요.
 TEXT. -/
 -- QUOTE:
 theorem aux {s t : ℕ → ℝ} {a : ℝ} (cs : ConvergesTo s a) (ct : ConvergesTo t 0) :
@@ -305,9 +276,9 @@ theorem auxαα {s t : ℕ → ℝ} {a : ℝ} (cs : ConvergesTo s a) (ct : Conve
     _ = ε := mul_div_cancel₀ _ (ne_of_lt Bpos).symm
 
 /- TEXT:
-If you have made it this far, congratulations!
-We are now within striking distance of our theorem.
-The following proof finishes it off.
+여기까지 왔다면 축하합니다!
+이제 목표한 정리가 눈앞에 있습니다.
+다음 증명으로 마무리합니다.
 TEXT. -/
 -- QUOTE:
 -- BOTH:
@@ -325,11 +296,8 @@ theorem convergesTo_mul {s t : ℕ → ℝ} {a b : ℝ}
 -- QUOTE.
 
 /- TEXT:
-For another challenging exercise,
-try filling out the following sketch of a proof that limits
-are unique.
-(If you are feeling bold,
-you can delete the proof sketch and try proving it from scratch.)
+또 하나의 도전적인 연습문제로, 극한이 유일하다는 다음 증명의 개요를 채워 보세요.
+(자신 있다면 증명 개요를 지우고 처음부터 직접 증명해 봐도 좋습니다.)
 TEXT. -/
 -- QUOTE:
 theorem convergesTo_unique {s : ℕ → ℝ} {a b : ℝ}
@@ -387,12 +355,11 @@ theorem convergesTo_uniqueαα {s : ℕ → ℝ} {a b : ℝ}
   exact lt_irrefl _ this
 
 /- TEXT:
-We close the section with the observation that our proofs can be generalized.
-For example, the only properties that we have used of the
-natural numbers is that their structure carries a partial order
-with ``min`` and ``max``.
-You can check that everything still works if you replace ``ℕ``
-everywhere by any linear order ``α``:
+이 절은 지금까지의 증명을 일반화할 수 있다는 관찰로 마무리합니다.
+예를 들어 자연수에 대해 우리가 사용한 성질은
+``min``\ 과 ``max``\ 를 갖춘 부분 순서(partial order) 구조라는 것뿐입니다.
+``ℕ``\ 를 모두 임의의 선형 순서(linear order) ``α``\ 로 바꾸어도
+모든 것이 그대로 성립하는지 확인해 보세요.
 TEXT. -/
 section
 -- QUOTE:
@@ -405,9 +372,7 @@ def ConvergesTo' (s : α → ℝ) (a : ℝ) :=
 end
 
 /- TEXT:
-In :numref:`filters`, we will see that Mathlib has mechanisms
-for dealing with convergence in vastly more general terms,
-not only abstracting away particular features of the domain
-and codomain,
-but also abstracting over different types of convergence.
+:numref:`filters`\ 에서는 Mathlib이 수렴을 훨씬 더 일반적인 틀에서 다루는 방법을 보게 됩니다.
+정의역과 공역의 특정한 성질을 추상화할 뿐 아니라,
+여러 종류의 수렴 자체도 추상화합니다.
 TEXT. -/
